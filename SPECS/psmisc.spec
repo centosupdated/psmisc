@@ -1,7 +1,7 @@
 Summary: Utilities for managing processes on your system
 Name: psmisc
 Version: 22.20
-Release: 6%{?dist}
+Release: 8%{?dist}
 License: GPLv2+
 Group: Applications/System
 URL: http://sourceforge.net/projects/psmisc
@@ -72,6 +72,12 @@ mv $RPM_BUILD_ROOT%{_bindir}/fuser $RPM_BUILD_ROOT%{_sbindir}
 %doc AUTHORS ChangeLog COPYING README
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 22.20-8
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 22.20-7
+- Mass rebuild 2013-12-27
+
 * Mon Oct 21 2013 Jaromir Capik <jcapik@redhat.com> - 22.20-6
 - Fixing null pointer dereference introduced with namespaces
 - Fixing bogus dates in the changelog
