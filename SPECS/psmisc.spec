@@ -1,7 +1,7 @@
 Summary: Utilities for managing processes on your system
 Name: psmisc
 Version: 22.20
-Release: 8%{?dist}
+Release: 9%{?dist}
 License: GPLv2+
 Group: Applications/System
 URL: http://sourceforge.net/projects/psmisc
@@ -65,13 +65,17 @@ mv $RPM_BUILD_ROOT%{_bindir}/fuser $RPM_BUILD_ROOT%{_sbindir}
 %{_mandir}/man1/killall.1*
 %{_mandir}/man1/pstree.1*
 %{_mandir}/man1/prtstat.1*
-%ifarch %{ix86} x86_64 ppc ppc64 %{arm} mipsel
+%ifarch %{ix86} x86_64 ppc %{power64} %{arm} mipsel
 %{_bindir}/peekfd
 %endif
 %{_mandir}/man1/peekfd.1*
 %doc AUTHORS ChangeLog COPYING README
 
 %changelog
+* Sat Aug  2 2014 Peter Robinson <pbrobinson@redhat.com> 22.20-9
+- Update ppc64 to power64 macro
+- Resolves: rhbz#1125653
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 22.20-8
 - Mass rebuild 2014-01-24
 
