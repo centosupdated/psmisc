@@ -2,7 +2,7 @@
 Summary: Utilities for managing processes on your system
 Name: psmisc
 Version: 23.1
-Release: 3%{?dist}
+Release: 4%{?dist}
 License: GPLv2+
 Group: Applications/System
 URL: https://gitlab.com/psmisc/psmisc
@@ -11,6 +11,7 @@ Source: https://sourceforge.net/projects/%{name}/files/%{name}/%{name}-%{version
 
 #The following has been reworked by upstream in a different way ... we'll see
 #Patch1: psmisc-22.13-fuser-silent.patch
+Patch2: psmisc-23.1-no-nullptr-sanity-stalls-nfs.patch
 
 BuildRequires: libselinux-devel
 BuildRequires: gettext
@@ -29,6 +30,7 @@ command shows the path of log files owned by a given process.
 
 %prep
 %setup -q
+%patch2 -p1
 
 %build
 %configure --prefix=%{_prefix} --enable-selinux
@@ -67,6 +69,10 @@ mv $RPM_BUILD_ROOT%{_bindir}/fuser $RPM_BUILD_ROOT%{_sbindir}
 
 
 %changelog
+* Wed Jun 12 2019 Jan Rybar <jrybar@redhat.com> - 23.1-4
+- backport of patch fixing fuser stalling NFS on non-existent file
+- Resolves: rhbz#1693785
+
 * Fri Feb 09 2018 Fedora Release Engineering <releng@fedoraproject.org> - 23.1-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
 
